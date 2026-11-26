@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7650c8">
+<title>Tra cứu TKB | THPT Bảo Lộc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Trang này KHÔNG chứa TKB. Nó tự đọc các file tkb_2bclass_… / tkb_teacher_… do phần mềm TKB xuất ra
+   (nằm cùng thư mục), rồi vẽ lại cho đẹp. Xuất TKB mới, up đè lên là trang tự cập nhật. */
+:root{--purple:#7650c8;--deep:#39216f;--ink:#24183f;--paper:#fffdfd;--yellow:#ffe66d;--line:#2b2042;--shadow:5px 6px 0 var(--line)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.45 "Be Vietnam Pro",sans-serif;background-color:#9b70bb;
+background-image:linear-gradient(45deg,#ad8ac8 25%,transparent 25%,transparent 75%,#ad8ac8 75%),linear-gradient(45deg,#ad8ac8 25%,transparent 25%,transparent 75%,#ad8ac8 75%);
+background-position:0 0,90px 90px;background-size:180px 180px;overflow-x:clip}
+a{color:inherit}
+.wrap{width:min(1050px,calc(100% - 24px));margin:12px auto 30px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.logo{flex:none;width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--line);border-radius:12px;background:var(--yellow);font-weight:900;font-size:20px;box-shadow:3px 3px 0 var(--line);transform:rotate(-4deg);text-decoration:none}
+.top b{display:block;font-size:15px}.top small{font-size:12px;font-weight:700;color:#786b91}
+.search{margin-top:16px;padding:14px;display:grid;gap:10px}
+.search label{font-weight:900;font-size:18px}
+#q{width:100%;font:inherit;font-size:17px;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+#q:focus{outline:3px solid var(--purple);outline-offset:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.quick button{flex:none;font:800 14px "Be Vietnam Pro",sans-serif;min-height:40px;padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.quick button.k{background:var(--yellow)}
+.res{margin-top:18px;padding:16px}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.who{font:900 clamp(28px,6vw,42px)/1 "Be Vietnam Pro",sans-serif;margin:0}
+.sub{font-size:13px;font-weight:700;color:#786b91;margin-top:6px}
+.ses{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.ses button{font:800 14px "Be Vietnam Pro",sans-serif;min-height:42px;padding:6px 14px;border:0;background:#fff;color:var(--ink);cursor:pointer}
+.ses button+button{border-left:2px solid var(--line)}
+.ses button[aria-pressed=true]{background:var(--purple);color:#fff}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0 12px}
+.days button{font:800 15px "Be Vietnam Pro",sans-serif;min-height:52px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;display:grid;line-height:1.1;padding:4px 0}
+.days button small{font-size:11px;font-weight:700;opacity:.7}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+.days button.today:not([aria-pressed=true]){background:var(--yellow)}
+.list{display:grid;gap:10px}
+.p{display:grid;grid-template-columns:52px 1fr;align-items:stretch;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.p .n{display:grid;place-items:center;font:900 22px "Be Vietnam Pro",sans-serif;background:#f1ebff;border-right:2px solid var(--line)}
+.p .b{padding:10px 14px}
+.p .s{font-weight:900;font-size:19px}
+.p .t{font-size:14px;font-weight:700;opacity:.8}
+.p .t a{text-decoration:underline}
+.p.free{border-style:dashed;background:transparent}.p.free .n{background:transparent}.p.free .s{font-weight:700;font-size:15px;opacity:.55}
+.week{display:none}
+@media(min-width:780px){
+ .days,.list{display:none}
+ .week{display:grid;grid-template-columns:44px repeat(6,1fr);gap:6px;margin-top:16px}
+ .week .h{font-weight:900;text-align:center;padding:8px 0;border:2px solid var(--line);border-radius:10px;background:var(--ink);color:#fff}
+ .week .h.today{background:var(--yellow);color:var(--ink)}
+ .week .n{display:grid;place-items:center;font-weight:900;font-size:18px}
+ .week .c{min-height:70px;border:2px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+ .week .c .s{font-weight:900;font-size:15px;line-height:1.15}
+ .week .c .t{font-size:12.5px;font-weight:700;opacity:.8;margin-top:3px}
+ .week .c.free{border-style:dashed;background:transparent}
+}
+.empty{padding:26px 6px;text-align:center;font-weight:800}
+.foot{text-align:center;margin-top:14px;color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 0 var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="card top"><a class="logo" href="index.html" aria-label="Về trang chủ">BL</a><div><b>Tra cứu thời khóa biểu</b><small id="meta">THPT Bảo Lộc</small></div></header>
+  <section class="card search">
+    <label for="q">Em học lớp nào? / Thầy cô tên gì?</label>
+    <input id="q" list="all" placeholder="Gõ 10A7 hoặc Vũ Thảo…" autocomplete="off">
+    <datalist id="all"></datalist>
+    <div class="quick" id="quick"></div>
+  </section>
+  <section class="card res" id="res"><p class="empty">Đang tải danh sách…</p></section>
+  <p class="foot" id="upd"></p>
+</div>
+<script>
+{
+const DAYS=["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"];
+const PAL=["#ffc9df","#ffe66d","#c8f5d8","#cfe3ff","#e3d5ff","#ffd8b5","#d6f0ff","#f9d0ff","#e8f7b0","#ffe0e0"];
+const SUBJ={ANH:"#ffc9df",TOÁN:"#ffe66d",VĂN:"#e3d5ff",LÍ:"#cfe3ff",HÓA:"#c8f5d8",SINH:"#e8f7b0",SỬ:"#ffd8b5",ĐỊA:"#d6f0ff",TIN:"#f9d0ff",CN:"#ffe0e0",TD:"#bff0e8",GDQP:"#ffd0b0",HDTN:"#fff3c4",GDĐP:"#e6e0ff",KTPL:"#ffe1f0"};
+const colorOf=s=>{const k=(s||"").toUpperCase().split(/[&\s-]/)[0];if(SUBJ[k])return SUBJ[k];let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const parse=t=>new DOMParser().parseFromString(t,"text/html");
+const get=async f=>{const r=await fetch(f);if(!r.ok)throw new Error(f);return parse(await r.text())};
+const clean=s=>(s||"").replace(/ /g," ").replace(/\s+/g," ").trim();
+let index=[],cur=null,ses="Sáng",day=0;
+const todayIdx=(()=>{const d=new Date().getDay();return d>=1&&d<=6?d-1:0})();
+
+async function loadIndex(){
+  const [cl,tc]=await Promise.all([get("classes.html"),get("teachers.html")]);
+  const seen=new Set();
+  for(const a of cl.querySelectorAll('a[href^="tkb_2bclass_"]')){const f=a.getAttribute("href");if(seen.has(f))continue;seen.add(f);index.push({k:"lop",f,name:clean(a.textContent)})}
+  const tmap={};
+  for(const a of tc.querySelectorAll('a[href^="tkb_teacher_"]')){const f=a.getAttribute("href");(tmap[f]=tmap[f]||[]).push(clean(a.textContent))}
+  for(const f in tmap)index.push({k:"gv",f,name:tmap[f][0],full:tmap[f][1]||tmap[f][0]});
+  const m=clean(cl.body.textContent).match(/Học kỳ.*?\d{4}-\d{4}/);if(m)$("meta").textContent="THPT Bảo Lộc · "+m[0];
+  const u=clean(cl.body.textContent).match(/TKB có tác dụng từ:\s*[\d/]+/);if(u)$("upd").textContent=u[0];
+  $("all").innerHTML=index.map(i=>`<option value="${esc(i.k==="lop"?"Lớp "+i.name:i.full+" ("+i.name+")")}">`).join("");
+}
+// Đọc 1 file TKB → {Sáng:[[ô thứ2..7] theo tiết], Chiều:[...]}
+async function loadTKB(it){
+  const doc=await get(it.f),out={"Sáng":[],"Chiều":[]};
+  const html=doc.body.innerHTML.toUpperCase();
+  doc.querySelectorAll("table").forEach((tb,ti)=>{
+    let label="Sáng";
+    const pos=html.indexOf(tb.outerHTML.slice(0,60).toUpperCase());
+    const before=html.slice(0,pos>0?pos:0);
+    if(before.lastIndexOf("BUỔI CHIỀU")>before.lastIndexOf("BUỔI SÁNG"))label="Chiều";
+    for(const tr of tb.querySelectorAll("tr")){
+      let cells=[...tr.children].map(td=>({txt:clean(td.textContent),link:td.querySelector("a")?.getAttribute("href")||""}));
+      if(cells.some(c=>c.txt==="Thứ 2"))continue;
+      if(cells[0]&&/^(Sáng|Chiều)$/.test(cells[0].txt)){label=cells[0].txt;cells=cells.slice(1)}
+      if(!cells.length||!/^\d+$/.test(cells[0].txt))continue;
+      out[label][+cells[0].txt-1]=cells.slice(1,7);
+    }
+  });
+  return out;
+}
+function cellInfo(c){
+  if(!c||!c.txt)return null;
+  const [a,b]=c.txt.split(" - ").map(clean);
+  if(cur.k==="lop")return{s:a,t:b,link:c.link};          // "ANH - T.Hiền"
+  return{s:b||a,t:a?"Lớp "+a:"",link:""};                 // "10A2 - ANH"
+}
+function personLink(i){
+  if(!i.link)return esc(i.t);
+  return `<a href="#${esc(i.link.replace(".html",""))}">${esc(i.t)}</a>`;
+}
+function render(){
+  const R=$("res");if(!cur){R.innerHTML='<p class="empty">Gõ tên lớp hoặc tên thầy cô ở trên nha 👆</p>';return}
+  const data=cur.data,hasCh=data["Chiều"].some(r=>r&&r.some(c=>c.txt)),hasSa=data["Sáng"].some(r=>r&&r.some(c=>c.txt));
+  if(ses==="Chiều"&&!hasCh)ses="Sáng";if(ses==="Sáng"&&!hasSa&&hasCh)ses="Chiều";
+  const rows=data[ses].length?data[ses]:[];
+  const title=cur.k==="lop"?"Lớp "+cur.name:cur.full;
+  const n=rows.length||5;
+  const list=[...Array(n)].map((_,p)=>{const i=cellInfo(rows[p]?.[day]);
+    return i?`<div class="p" style="background:${colorOf(i.s)}"><span class="n">${p+1}</span><span class="b"><span class="s">${esc(i.s)}</span><br><span class="t">${personLink(i)}</span></span></div>`
+            :`<div class="p free"><span class="n">${p+1}</span><span class="b"><span class="s">Trống</span></span></div>`}).join("");
+  const week=`<span></span>${DAYS.map((d,k)=>`<span class="h${k===todayIdx?" today":""}">${d}</span>`).join("")}`+
+    [...Array(n)].map((_,p)=>`<span class="n">${p+1}</span>`+DAYS.map((_,k)=>{const i=cellInfo(rows[p]?.[k]);
+      return i?`<div class="c" style="background:${colorOf(i.s)}"><div class="s">${esc(i.s)}</div><div class="t">${personLink(i)}</div></div>`:`<div class="c free"></div>`}).join("")).join("");
+  R.innerHTML=`<div class="head"><div><h2 class="who">${esc(title)}</h2><div class="sub">${cur.k==="lop"?"Thời khóa biểu lớp":"Lịch dạy giáo viên · "+esc(cur.name)}</div></div>
+   ${hasCh&&hasSa?`<div class="ses">${["Sáng","Chiều"].map(s=>`<button type="button" data-ses="${s}" aria-pressed="${s===ses}">${s}</button>`).join("")}</div>`:`<div class="ses"><button type="button" aria-pressed="true">Buổi ${ses.toLowerCase()}</button></div>`}</div>
+   <div class="days">${DAYS.map((d,k)=>`<button type="button" data-day="${k}" aria-pressed="${k===day}" class="${k===todayIdx?"today":""}">${d.replace("Thứ ","T")}<small>${k===todayIdx?"hôm nay":""}</small></button>`).join("")}</div>
+   <div class="list">${list}</div><div class="week">${week}</div>`;
+}
+async function open(it){
+  $("res").innerHTML='<p class="empty">Đang mở…</p>';
+  try{cur={...it,data:await loadTKB(it)};day=todayIdx;ses="Sáng";render();
+    try{localStorage.setItem("tkb.last",it.f)}catch(e){}
+    const h=it.f.replace(".html","");if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h);
+    $("q").value=it.k==="lop"?"Lớp "+it.name:it.full;quick();
+  }catch(e){$("res").innerHTML='<p class="empty">Không mở được TKB này 😢</p>'}
+}
+function quick(){
+  let last="";try{last=localStorage.getItem("tkb.last")||""}catch(e){}
+  const l=index.find(i=>i.f===last);
+  const pick=[...(l?[l]:[]),...index.filter(i=>i.k==="lop"&&i!==l).slice(0,6)];
+  $("quick").innerHTML=pick.map(i=>`<button type="button" class="${i===l?"k":""}" data-f="${esc(i.f)}">${esc(i.k==="lop"?i.name:i.name)}${i===l?" ★":""}</button>`).join("");
+}
+const fromHash=()=>{const h=location.hash.slice(1);const it=h&&index.find(i=>i.f===h+".html");if(it)open(it);return!!it};
+$("q").addEventListener("change",()=>{const v=$("q").value.trim().toLowerCase().replace(/^lớp\s*/,"");
+  const it=index.find(i=>i.name.toLowerCase()===v||(i.full||"").toLowerCase()===v||((i.full||"")+" ("+i.name+")").toLowerCase()===v)||index.find(i=>(i.name+" "+(i.full||"")).toLowerCase().includes(v));
+  if(it)open(it)});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.day){day=+b.dataset.day;render()}
+  if(b.dataset.ses){ses=b.dataset.ses;render()}
+  if(b.dataset.f){open(index.find(i=>i.f===b.dataset.f))}});
+window.addEventListener("hashchange",fromHash);
+loadIndex().then(()=>{quick();if(!fromHash()){let last="";try{last=localStorage.getItem("tkb.last")}catch(e){}const it=index.find(i=>i.f===last);it?open(it):render()}})
+ .catch(()=>{$("res").innerHTML='<p class="empty">Không đọc được danh sách lớp. Trang này phải nằm chung thư mục với các file TKB xuất ra.</p>'});
+}
+</script>
+</body>
+</html>
