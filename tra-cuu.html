@@ -3,79 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#7650c8">
+<meta name="theme-color" content="#3E175E">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/avatar-180.png">
 <title>Tra cứu TKB | THPT Bảo Lộc</title>
+<meta name="claude:search" content="Trang tra cứu thời khóa biểu cho điện thoại: gõ tên lớp hoặc tên giáo viên để xem các tiết học theo từng ngày, buổi sáng hoặc chiều. Giao diện tím caro với linh vật gấu nâu đeo kính, ô tiết học tô màu theo môn. Giống một app lịch học hoặc thời khóa biểu trường.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Trang này KHÔNG chứa TKB. Nó tự đọc các file tkb_2bclass_… / tkb_teacher_… do phần mềm TKB xuất ra
-   (nằm cùng thư mục), rồi vẽ lại cho đẹp. Xuất TKB mới, up đè lên là trang tự cập nhật. */
-:root{--purple:#7650c8;--deep:#39216f;--ink:#24183f;--paper:#fffdfd;--yellow:#ffe66d;--line:#2b2042;--shadow:5px 6px 0 var(--line)}
+   (nằm cùng thư mục), rồi vẽ lại cho đẹp. Xuất TKB mới, up đè lên là trang tự cập nhật.
+   Giao diện: Gấu Nâu (cùng bộ với web trường). Hình gấu ở thư mục assets/. */
+:root{color-scheme:light;--ol:#32183F;--side:#3E175E;--vi:#7540A8;--lav:#B88BE3;--cream:#FFF7E4;--gold:#FFD64D;--pink:#F3A5D0;--cyan:#55C9EA;
+--line:3px solid var(--ol);--sh:0 4px 0 var(--ol);--t:'Baloo 2','Lexend',system-ui,sans-serif;--b:'Lexend',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.45 "Be Vietnam Pro",sans-serif;background-color:#9b70bb;
-background-image:linear-gradient(45deg,#ad8ac8 25%,transparent 25%,transparent 75%,#ad8ac8 75%),linear-gradient(45deg,#ad8ac8 25%,transparent 25%,transparent 75%,#ad8ac8 75%);
-background-position:0 0,90px 90px;background-size:180px 180px;overflow-x:clip}
+body{margin:0;color:var(--ol);font:16px/1.45 var(--b);overflow-x:clip;background-color:#CDB2EC;
+background-image:linear-gradient(90deg,rgba(117,64,168,.32) 50%,transparent 50%),linear-gradient(rgba(117,64,168,.32) 50%,transparent 50%);background-size:56px 56px}
 a{color:inherit}
-.wrap{width:min(1050px,calc(100% - 24px));margin:12px auto 30px}
-.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
-.top{display:flex;align-items:center;gap:12px;padding:10px 14px}
-.logo{flex:none;width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--line);border-radius:12px;background:var(--yellow);font-weight:900;font-size:20px;box-shadow:3px 3px 0 var(--line);transform:rotate(-4deg);text-decoration:none}
-.top b{display:block;font-size:15px}.top small{font-size:12px;font-weight:700;color:#786b91}
-.search{margin-top:16px;padding:14px;display:grid;gap:10px}
-.search label{font-weight:900;font-size:18px}
-#q{width:100%;font:inherit;font-size:17px;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
-#q:focus{outline:3px solid var(--purple);outline-offset:2px}
-.quick{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.quick button{flex:none;font:800 14px "Be Vietnam Pro",sans-serif;min-height:40px;padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
-.quick button.k{background:var(--yellow)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:min(1050px,calc(100% - 24px));margin:0 auto 30px}
+.card{background:var(--cream);border:var(--line);border-radius:18px;box-shadow:var(--sh)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:0 -12px;padding:10px 12px;background:var(--side);color:var(--cream);border-bottom:var(--line)}
+.top .logo{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--cream);background:#fff;overflow:hidden;display:block}
+.top .logo img{width:100%;height:100%;object-fit:cover;display:block}
+.top b{display:block;font:800 1.2rem/1 var(--t)}.top small{display:block;font-size:.78rem;color:var(--lav);margin-top:2px}
+.search{position:relative;margin-top:16px;padding:14px 14px 14px;display:grid;gap:10px;overflow:hidden}
+.search .bear{position:absolute;right:-6px;top:-6px;width:104px;pointer-events:none}
+.search label{font:800 1.35rem/1.1 var(--t);padding-right:96px}
+#q{width:100%;font:500 17px var(--b);min-height:52px;padding:10px 14px;border:var(--line);border-radius:14px;background:#fff;color:var(--ol)}
+#q:focus{outline:none;box-shadow:0 0 0 3px var(--gold)}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.quick button{flex:none;font:700 14px var(--b);min-height:40px;padding:6px 14px;border:2.5px solid var(--ol);border-radius:999px;background:#fff;color:var(--ol);box-shadow:0 3px 0 var(--ol);cursor:pointer}
+.quick button.k{background:var(--gold)}
 .res{margin-top:18px;padding:16px}
 .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
-.who{font:900 clamp(28px,6vw,42px)/1 "Be Vietnam Pro",sans-serif;margin:0}
-.sub{font-size:13px;font-weight:700;color:#786b91;margin-top:6px}
-.ses{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
-.ses button{font:800 14px "Be Vietnam Pro",sans-serif;min-height:42px;padding:6px 14px;border:0;background:#fff;color:var(--ink);cursor:pointer}
-.ses button+button{border-left:2px solid var(--line)}
-.ses button[aria-pressed=true]{background:var(--purple);color:#fff}
-.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0 12px}
-.days button{font:800 15px "Be Vietnam Pro",sans-serif;min-height:52px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;display:grid;line-height:1.1;padding:4px 0}
-.days button small{font-size:11px;font-weight:700;opacity:.7}
-.days button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
-.days button.today:not([aria-pressed=true]){background:var(--yellow)}
+.who{font:800 clamp(30px,7vw,44px)/1 var(--t);margin:0}
+.sub{display:inline-block;margin-top:6px;font-size:.82rem;font-weight:600;background:var(--lav);border:2px solid var(--ol);border-radius:999px;padding:1px 10px}
+.ses{display:flex;border:2.5px solid var(--ol);border-radius:12px;overflow:hidden;box-shadow:0 3px 0 var(--ol)}
+.ses button{font:700 14px var(--b);min-height:42px;padding:6px 14px;border:0;background:#fff;color:var(--ol);cursor:pointer}
+.ses button+button{border-left:2.5px solid var(--ol)}
+.ses button[aria-pressed=true]{background:var(--side);color:var(--gold)}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:16px 0 12px}
+.days button{font:800 16px var(--t);min-height:54px;border:2.5px solid var(--ol);border-radius:12px;background:#fff;color:var(--ol);cursor:pointer;display:grid;line-height:1.05;padding:4px 0;box-shadow:0 3px 0 var(--ol)}
+.days button small{font:600 10px var(--b);opacity:.75}
+.days button[aria-pressed=true]{background:var(--side);color:var(--gold);transform:translateY(3px);box-shadow:none}
+.days button.today:not([aria-pressed=true]){background:var(--gold)}
 .list{display:grid;gap:10px}
-.p{display:grid;grid-template-columns:52px 1fr;align-items:stretch;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.p .n{display:grid;place-items:center;font:900 22px "Be Vietnam Pro",sans-serif;background:#f1ebff;border-right:2px solid var(--line)}
+.p{display:grid;grid-template-columns:52px 1fr;align-items:stretch;border:2.5px solid var(--ol);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 3px 0 var(--ol)}
+.p .n{display:grid;place-items:center;font:800 24px var(--t);background:var(--cream);border-right:2.5px solid var(--ol)}
 .p .b{padding:10px 14px}
-.p .s{font-weight:900;font-size:19px}
-.p .t{font-size:14px;font-weight:700;opacity:.8}
-.p .t a{text-decoration:underline}
-.p.free{border-style:dashed;background:transparent}.p.free .n{background:transparent}.p.free .s{font-weight:700;font-size:15px;opacity:.55}
+.p .s{font:800 20px/1.15 var(--t)}
+.p .t{font-size:14px;font-weight:600;opacity:.85}
+.p .t a{text-decoration:underline;text-underline-offset:2px}
+.p.free{border-style:dashed;background:transparent;box-shadow:none}.p.free .n{background:transparent}.p.free .s{font:600 15px var(--b);opacity:.55}
 .week{display:none}
 @media(min-width:780px){
  .days,.list{display:none}
- .week{display:grid;grid-template-columns:44px repeat(6,1fr);gap:6px;margin-top:16px}
- .week .h{font-weight:900;text-align:center;padding:8px 0;border:2px solid var(--line);border-radius:10px;background:var(--ink);color:#fff}
- .week .h.today{background:var(--yellow);color:var(--ink)}
- .week .n{display:grid;place-items:center;font-weight:900;font-size:18px}
- .week .c{min-height:70px;border:2px solid var(--line);border-radius:12px;padding:8px;background:#fff}
- .week .c .s{font-weight:900;font-size:15px;line-height:1.15}
- .week .c .t{font-size:12.5px;font-weight:700;opacity:.8;margin-top:3px}
+ .week{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr));gap:6px;margin-top:16px}
+ .week .h{font:800 16px var(--t);text-align:center;padding:6px 0;border:2.5px solid var(--ol);border-radius:10px;background:var(--side);color:var(--cream)}
+ .week .h.today{background:var(--gold);color:var(--ol)}
+ .week .n{display:grid;place-items:center;font:800 20px var(--t)}
+ .week .c{min-height:70px;border:2.5px solid var(--ol);border-radius:12px;padding:8px;background:#fff}
+ .week .c .s{font:800 16px/1.1 var(--t)}
+ .week .c .t{font-size:12.5px;font-weight:600;opacity:.85;margin-top:3px}
  .week .c.free{border-style:dashed;background:transparent}
 }
-.empty{padding:26px 6px;text-align:center;font-weight:800}
-.foot{text-align:center;margin-top:14px;color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 0 var(--line)}
+.empty{padding:14px 6px 18px;text-align:center;font-weight:600;display:grid;justify-items:center;gap:6px}
+.empty img{width:110px}
+.foot{display:table;margin:14px auto 0;background:var(--cream);border:2.5px solid var(--ol);border-radius:999px;padding:4px 14px;font-weight:600;font-size:13px}
+/* sticker */
+.top>div{flex:1}
+.top .ava{flex:none;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--cream);box-shadow:0 0 0 2.5px var(--ol);overflow:hidden;display:block}
+.top .ava img{width:100%;height:100%;object-fit:cover;display:block}
+.deco{position:absolute;z-index:3;pointer-events:none;height:auto;filter:drop-shadow(0 2px 0 rgba(50,24,63,.18))}
+.wig{animation:wig 2.6s ease-in-out infinite}.flo{animation:flo 3s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes flo{50%{transform:translateY(-5px)}}
+.search label{display:flex;align-items:center;gap:6px}
+.res{position:relative}
+.p{position:relative}
+.p .ico{position:absolute;right:8px;top:50%;width:34px;height:34px;object-fit:contain;transform:translateY(-50%) rotate(6deg);filter:drop-shadow(0 2px 0 rgba(50,24,63,.15))}
+.p .b{padding-right:48px}
+.week .c{position:relative}
+.week .c .ico{position:absolute;right:4px;bottom:4px;width:20px;height:20px;object-fit:contain}
+.quick button img{width:16px;height:16px;display:inline-block;vertical-align:-2px;margin-left:4px}
+.days button.today small::before{content:"";display:inline-block;width:10px;height:10px;margin-right:2px;vertical-align:-1px;background:url(assets/sticker/heart.webp) center/contain no-repeat}
+.footrow{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:16px}
+.footrow img{height:auto;filter:drop-shadow(0 2px 0 rgba(50,24,63,.2))}
+.footrow .foot{margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="card top"><a class="logo" href="index.html" aria-label="Về trang chủ">BL</a><div><b>Tra cứu thời khóa biểu</b><small id="meta">THPT Bảo Lộc</small></div></header>
+  <header class="top"><a class="logo" href="index.html" aria-label="Về trang chủ"><img src="assets/logo.webp" alt="Logo THPT Bảo Lộc"></a><div><b>Thời khóa biểu</b><small id="meta">THPT Bảo Lộc</small></div><a class="ava" href="index.html" aria-label="Về trang chủ"><img src="assets/avatar.webp" alt="Ava Gấu Nâu"></a></header>
   <section class="card search">
-    <label for="q">Em học lớp nào? / Thầy cô tên gì?</label>
+    <img class="bear" src="assets/mascot/bear-calendar.webp" alt="">
+    <img class="deco flo" src="assets/sticker/sparkle.webp" alt="" style="right:96px;top:8px;width:24px">
+    <img class="deco wig" src="assets/sticker/star.webp" alt="" style="right:8px;top:96px;width:22px">
+    <label for="q"><img src="assets/sticker/bub-q.webp" alt="" style="width:34px;flex:none">Em học lớp nào? / Thầy cô tên gì?</label>
     <input id="q" list="all" placeholder="Gõ 10A7 hoặc Vũ Thảo…" autocomplete="off">
     <datalist id="all"></datalist>
     <div class="quick" id="quick"></div>
   </section>
-  <section class="card res" id="res"><p class="empty">Đang tải danh sách…</p></section>
-  <p class="foot" id="upd"></p>
+  <section class="card res" id="res" style="padding-top:16px"><p class="empty"><img src="assets/mascot/bear-thinking.webp" alt="">Gấu đang tải danh sách…</p></section>
+  <div class="footrow" aria-hidden="false"><img src="assets/sticker/paw.webp" alt="" style="width:30px"><img src="assets/mascot/bear-sitting.webp" alt="Gấu Nâu ngồi" style="width:64px"><p class="foot" id="upd"></p><img src="assets/sticker/paw-spark.webp" alt="" style="width:30px"></div>
 </div>
 <script>
 {
@@ -83,8 +116,12 @@ const DAYS=["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"];
 const PAL=["#ffc9df","#ffe66d","#c8f5d8","#cfe3ff","#e3d5ff","#ffd8b5","#d6f0ff","#f9d0ff","#e8f7b0","#ffe0e0"];
 const SUBJ={ANH:"#ffc9df",TOÁN:"#ffe66d",VĂN:"#e3d5ff",LÍ:"#cfe3ff",HÓA:"#c8f5d8",SINH:"#e8f7b0",SỬ:"#ffd8b5",ĐỊA:"#d6f0ff",TIN:"#f9d0ff",CN:"#ffe0e0",TD:"#bff0e8",GDQP:"#ffd0b0",HDTN:"#fff3c4",GDĐP:"#e6e0ff",KTPL:"#ffe1f0"};
 const colorOf=s=>{const k=(s||"").toUpperCase().split(/[&\s-]/)[0];if(SUBJ[k])return SUBJ[k];let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
+const STK={ANH:"bub-yellow",TOÁN:"ic-chart",VĂN:"openbook",LÍ:"sparkle",HÓA:"star",SINH:"plant",SỬ:"books",ĐỊA:"pin",TIN:"laptop",CN:"pencil",TD:"paw",GDQP:"ic-trophy",HDTN:"heart",GDĐP:"school",KTPL:"ic-clip",SHL:"ic-users",CHÀO:"ic-bell"};
+const stkOf=s=>STK[(s||"").toUpperCase().split(/[&\s-]/)[0]]||"star";
+const ico=s=>`<img class="ico" src="assets/sticker/${stkOf(s)}.webp" alt="">`;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+const bear=(n,t)=>`<p class="empty"><img src="assets/mascot/bear-${n}.webp" alt="">${t}</p>`;
 const parse=t=>new DOMParser().parseFromString(t,"text/html");
 const get=async f=>{const r=await fetch(f);if(!r.ok)throw new Error(f);return parse(await r.text())};
 const clean=s=>(s||"").replace(/ /g," ").replace(/\s+/g," ").trim();
@@ -132,36 +169,36 @@ function personLink(i){
   return `<a href="#${esc(i.link.replace(".html",""))}">${esc(i.t)}</a>`;
 }
 function render(){
-  const R=$("res");if(!cur){R.innerHTML='<p class="empty">Gõ tên lớp hoặc tên thầy cô ở trên nha 👆</p>';return}
+  const R=$("res");if(!cur){R.innerHTML=bear("search","Gõ tên lớp hoặc tên thầy cô ở trên nha");return}
   const data=cur.data,hasCh=data["Chiều"].some(r=>r&&r.some(c=>c.txt)),hasSa=data["Sáng"].some(r=>r&&r.some(c=>c.txt));
   if(ses==="Chiều"&&!hasCh)ses="Sáng";if(ses==="Sáng"&&!hasSa&&hasCh)ses="Chiều";
   const rows=data[ses].length?data[ses]:[];
   const title=cur.k==="lop"?"Lớp "+cur.name:cur.full;
   const n=rows.length||5;
   const list=[...Array(n)].map((_,p)=>{const i=cellInfo(rows[p]?.[day]);
-    return i?`<div class="p" style="background:${colorOf(i.s)}"><span class="n">${p+1}</span><span class="b"><span class="s">${esc(i.s)}</span><br><span class="t">${personLink(i)}</span></span></div>`
-            :`<div class="p free"><span class="n">${p+1}</span><span class="b"><span class="s">Trống</span></span></div>`}).join("");
+    return i?`<div class="p" style="background:${colorOf(i.s)}"><span class="n">${p+1}</span><span class="b"><span class="s">${esc(i.s)}</span><br><span class="t">${personLink(i)}</span></span>${ico(i.s)}</div>`
+            :`<div class="p free"><span class="n">${p+1}</span><span class="b"><span class="s">Trống</span></span><img class="ico" src="assets/sticker/paw.webp" alt="" style="opacity:.6"></div>`}).join("");
   const week=`<span></span>${DAYS.map((d,k)=>`<span class="h${k===todayIdx?" today":""}">${d}</span>`).join("")}`+
     [...Array(n)].map((_,p)=>`<span class="n">${p+1}</span>`+DAYS.map((_,k)=>{const i=cellInfo(rows[p]?.[k]);
-      return i?`<div class="c" style="background:${colorOf(i.s)}"><div class="s">${esc(i.s)}</div><div class="t">${personLink(i)}</div></div>`:`<div class="c free"></div>`}).join("")).join("");
+      return i?`<div class="c" style="background:${colorOf(i.s)}"><div class="s">${esc(i.s)}</div><div class="t">${personLink(i)}</div>${ico(i.s)}</div>`:`<div class="c free"></div>`}).join("")).join("");
   R.innerHTML=`<div class="head"><div><h2 class="who">${esc(title)}</h2><div class="sub">${cur.k==="lop"?"Thời khóa biểu lớp":"Lịch dạy giáo viên · "+esc(cur.name)}</div></div>
    ${hasCh&&hasSa?`<div class="ses">${["Sáng","Chiều"].map(s=>`<button type="button" data-ses="${s}" aria-pressed="${s===ses}">${s}</button>`).join("")}</div>`:`<div class="ses"><button type="button" aria-pressed="true">Buổi ${ses.toLowerCase()}</button></div>`}</div>
    <div class="days">${DAYS.map((d,k)=>`<button type="button" data-day="${k}" aria-pressed="${k===day}" class="${k===todayIdx?"today":""}">${d.replace("Thứ ","T")}<small>${k===todayIdx?"hôm nay":""}</small></button>`).join("")}</div>
    <div class="list">${list}</div><div class="week">${week}</div>`;
 }
 async function open(it){
-  $("res").innerHTML='<p class="empty">Đang mở…</p>';
+  $("res").innerHTML=bear("thinking","Đang mở…");
   try{cur={...it,data:await loadTKB(it)};day=todayIdx;ses="Sáng";render();
     try{localStorage.setItem("tkb.last",it.f)}catch(e){}
     const h=it.f.replace(".html","");if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h);
     $("q").value=it.k==="lop"?"Lớp "+it.name:it.full;quick();
-  }catch(e){$("res").innerHTML='<p class="empty">Không mở được TKB này 😢</p>'}
+  }catch(e){$("res").innerHTML=bear("stressed","Không mở được TKB này, thử lại nha")}
 }
 function quick(){
   let last="";try{last=localStorage.getItem("tkb.last")||""}catch(e){}
   const l=index.find(i=>i.f===last);
   const pick=[...(l?[l]:[]),...index.filter(i=>i.k==="lop"&&i!==l).slice(0,6)];
-  $("quick").innerHTML=pick.map(i=>`<button type="button" class="${i===l?"k":""}" data-f="${esc(i.f)}">${esc(i.k==="lop"?i.name:i.name)}${i===l?" ★":""}</button>`).join("");
+  $("quick").innerHTML=pick.map(i=>`<button type="button" class="${i===l?"k":""}" data-f="${esc(i.f)}">${esc(i.k==="lop"?i.name:i.name)}${i===l?'<img src="assets/sticker/star.webp" alt="đã xem">':""}</button>`).join("");
 }
 const fromHash=()=>{const h=location.hash.slice(1);const it=h&&index.find(i=>i.f===h+".html");if(it)open(it);return!!it};
 $("q").addEventListener("change",()=>{const v=$("q").value.trim().toLowerCase().replace(/^lớp\s*/,"");
@@ -173,7 +210,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(b.dataset.f){open(index.find(i=>i.f===b.dataset.f))}});
 window.addEventListener("hashchange",fromHash);
 loadIndex().then(()=>{quick();if(!fromHash()){let last="";try{last=localStorage.getItem("tkb.last")}catch(e){}const it=index.find(i=>i.f===last);it?open(it):render()}})
- .catch(()=>{$("res").innerHTML='<p class="empty">Không đọc được danh sách lớp. Trang này phải nằm chung thư mục với các file TKB xuất ra.</p>'});
+ .catch(()=>{$("res").innerHTML=bear("stressed","Không đọc được danh sách lớp. Trang này phải nằm chung thư mục với các file TKB xuất ra.")});
 }
 </script>
 </body>
