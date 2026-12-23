@@ -7,9 +7,9 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/avatar-180.png">
 <title>Tra cứu TKB | THPT Bảo Lộc</title>
-<meta name="claude:search" content="Trang tra cứu thời khóa biểu cho điện thoại: gõ tên lớp hoặc tên giáo viên để xem các tiết học theo từng ngày, buổi sáng hoặc chiều. Giao diện tím caro với linh vật gấu nâu đeo kính, ô tiết học tô màu theo môn. Giống một app lịch học hoặc thời khóa biểu trường.">
+<meta name="claude:search" content="Trang tra cứu thời khóa biểu cho điện thoại: gõ tên lớp hoặc tên giáo viên để xem các tiết học theo từng ngày, buổi sáng hoặc chiều. Giao diện tím caro với linh vật gấu nâu kẹp tóc ngôi sao, ô tiết học tô màu theo môn, gấu chỉ từng bước như Duolingo khi mới vào. Giống một app lịch học hoặc thời khóa biểu trường.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&family=IBM+Plex+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Trang này KHÔNG chứa TKB. Nó tự đọc các file tkb_2bclass_… / tkb_teacher_… do phần mềm TKB xuất ra
    (nằm cùng thư mục), rồi vẽ lại cho đẹp. Xuất TKB mới, up đè lên là trang tự cập nhật.
@@ -29,7 +29,8 @@ button{font:inherit;color:inherit}
 .top .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .top b{display:block;font:800 1.2rem/1 var(--t)}.top small{display:block;font-size:.78rem;color:var(--lav);margin-top:2px}
 .search{position:relative;margin-top:16px;padding:14px 14px 14px;display:grid;gap:10px;overflow:hidden}
-.search .bear{position:absolute;right:-6px;top:-6px;width:104px;pointer-events:none}
+.search .bear{position:absolute;right:6px;top:4px;width:78px;pointer-events:none}
+#q{padding-right:64px}
 .search label{font:800 1.35rem/1.1 var(--t);padding-right:96px}
 #q{width:100%;font:500 17px var(--b);min-height:52px;padding:10px 14px;border:var(--line);border-radius:14px;background:#fff;color:var(--ol)}
 #q:focus{outline:none;box-shadow:0 0 0 3px var(--gold)}
@@ -70,7 +71,7 @@ button{font:inherit;color:inherit}
  .week .c.free{border-style:dashed;background:transparent}
 }
 .empty{padding:14px 6px 18px;text-align:center;font-weight:600;display:grid;justify-items:center;gap:6px}
-.empty img{width:110px}
+.empty img{width:120px}
 .foot{display:table;margin:14px auto 0;background:var(--cream);border:2.5px solid var(--ol);border-radius:999px;padding:4px 14px;font-weight:600;font-size:13px}
 /* sticker */
 .top>div{flex:1}
@@ -97,9 +98,9 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><a class="logo" href="index.html" aria-label="Về trang chủ"><img src="assets/logo.webp" alt="Logo THPT Bảo Lộc"></a><div><b>Thời khóa biểu</b><small id="meta">THPT Bảo Lộc</small></div><a class="ava" href="index.html" aria-label="Về trang chủ"><img src="assets/avatar.webp" alt="Ava Gấu Nâu"></a></header>
+  <header class="top"><a class="logo" href="index.html" aria-label="Về trang chủ"><img src="assets/logo.webp" alt="Logo THPT Bảo Lộc"></a><div><b>Thời khóa biểu</b><small id="meta">THPT Bảo Lộc</small></div><button class="gk-hello" id="helloBtn" type="button" aria-label="Xem hướng dẫn từng bước">Hello!</button><a class="ava" href="index.html" aria-label="Về trang chủ"><img src="assets/bear/app.webp" alt="Ava Gấu Nâu"></a></header>
   <section class="card search">
-    <img class="bear" src="assets/mascot/bear-calendar.webp" alt="">
+    <img class="bear" src="assets/bear/wave.webp" alt="">
     <img class="deco flo" src="assets/sticker/sparkle.webp" alt="" style="right:96px;top:8px;width:24px">
     <img class="deco wig" src="assets/sticker/star.webp" alt="" style="right:8px;top:96px;width:22px">
     <label for="q"><img src="assets/sticker/bub-q.webp" alt="" style="width:34px;flex:none">Em học lớp nào? / Thầy cô tên gì?</label>
@@ -107,9 +108,70 @@ button{font:inherit;color:inherit}
     <datalist id="all"></datalist>
     <div class="quick" id="quick"></div>
   </section>
-  <section class="card res" id="res" style="padding-top:16px"><p class="empty"><img src="assets/mascot/bear-thinking.webp" alt="">Gấu đang tải danh sách…</p></section>
-  <div class="footrow" aria-hidden="false"><img src="assets/sticker/paw.webp" alt="" style="width:30px"><img src="assets/mascot/bear-sitting.webp" alt="Gấu Nâu ngồi" style="width:64px"><p class="foot" id="upd"></p><img src="assets/sticker/paw-spark.webp" alt="" style="width:30px"></div>
+  <section class="card res" id="res" style="padding-top:16px"><p class="empty"><img src="assets/bear/suitcase.webp" alt="">Gấu đang tải danh sách…</p></section>
+  <div class="footrow" aria-hidden="false"><img src="assets/sticker/paw.webp" alt="" style="width:30px"><img src="assets/bear/trophy.webp" alt="Gấu Nâu cầm cúp" style="width:72px"><p class="foot" id="upd"></p><img src="assets/sticker/paw-spark.webp" alt="" style="width:30px"></div>
 </div>
+
+<!-- ===== Gấu chỉ đường: hướng dẫn từng bước kiểu Duolingo (dùng chung) ===== -->
+<style>
+.gk{position:fixed;inset:0;z-index:9000;font-family:'Lexend',system-ui,sans-serif}
+.gk[hidden]{display:none}
+.gk-spot{position:fixed;border-radius:16px;box-shadow:0 0 0 4px #FFD64D,0 0 0 9999px rgba(40,14,60,.6);transition:all .3s ease;pointer-events:none}
+.gk-tip{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;display:flex;gap:8px;align-items:flex-end;transition:top .3s ease}
+.gk-tip>img{width:84px;flex:none;filter:drop-shadow(0 3px 0 rgba(50,24,63,.25))}
+.gk-bx{position:relative;flex:1;background:#fff;color:#32183F;border:3px solid #32183F;border-radius:16px;padding:12px 14px;box-shadow:4px 4px 0 #32183F}
+.gk-bx::before{content:"";position:absolute;left:-12px;bottom:18px;width:16px;height:16px;background:#fff;border-left:3px solid #32183F;border-bottom:3px solid #32183F;transform:rotate(45deg)}
+.gk-bx p{margin:0 0 10px;font:600 16px/1.4 'Lexend',system-ui,sans-serif}
+.gk-row{display:flex;align-items:center;gap:8px}
+.gk-dots{display:flex;gap:5px;flex:1}
+.gk-dots i{width:9px;height:9px;border-radius:50%;background:#C9B2FB;border:1.5px solid #32183F}
+.gk-dots i.on{background:#E35DB4;width:20px;border-radius:9px}
+.gk-skip{border:0;background:none;font:600 14px 'Lexend',sans-serif;color:#7540A8;padding:8px 4px;cursor:pointer}
+.gk-nx{border:2.5px solid #32183F;background:#58CC02;color:#fff;border-radius:12px;padding:8px 16px;font:800 16px 'Lexend',sans-serif;box-shadow:0 3px 0 #3E8E00;cursor:pointer}
+.gk-hello{display:inline-flex;align-items:center;gap:4px;flex:none;font:700 14px 'IBM Plex Mono',ui-monospace,monospace;color:#32183F;background:#fff;border:2.5px solid #32183F;border-radius:999px;padding:5px 12px;box-shadow:2px 2px 0 #32183F;cursor:pointer;animation:gk-bob 2.6s ease-in-out infinite}
+@keyframes gk-bob{50%{transform:translateY(-3px) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.gk-spot,.gk-tip{transition:none}.gk-hello{animation:none}}
+</style>
+<div class="gk" id="gk" hidden><div class="gk-spot" id="gkSpot"></div>
+  <div class="gk-tip" id="gkTip" role="dialog" aria-live="polite"><img id="gkImg" src="" alt="">
+    <div class="gk-bx"><p id="gkT"></p><div class="gk-row"><div class="gk-dots" id="gkDots"></div><button class="gk-skip" id="gkSkip">Bỏ qua</button><button class="gk-nx" id="gkNx">Tiếp</button></div></div></div></div>
+<script>
+/* GauGuide.run(steps,{key}) chạy ngay; GauGuide.once(steps,{key}) chỉ chạy lần đầu.
+   step = {sel:'#id', t:'lời gấu', img:'wave'}  (hình ở BEAR_DIR + img + '.webp') */
+window.GauGuide=(()=>{
+  const $=i=>document.getElementById(i), DIR=window.BEAR_DIR||'assets/bear/';
+  const vis=el=>el&&el.getClientRects().length>0;
+  let S=[],i=0,key='',busy=false,done=null;
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set=k=>{try{localStorage.setItem(k,'1')}catch(e){}};
+  function place(){
+    const el=S[i]&&document.querySelector(S[i].sel);if(!vis(el))return;
+    const r=el.getBoundingClientRect(),p=8,sp=$('gkSpot');
+    Object.assign(sp.style,{left:(r.left-p)+'px',top:(r.top-p)+'px',width:(r.width+p*2)+'px',height:(r.height+p*2)+'px'});
+    const tip=$('gkTip'),th=tip.offsetHeight||150,vh=innerHeight;
+    let top=r.bottom+p+12;if(top+th>vh-8)top=Math.max(8,r.top-p-12-th);tip.style.top=top+'px';
+  }
+  function show(){
+    const s=S[i];$('gkT').textContent=s.t;$('gkImg').src=DIR+(s.img||'point')+'.webp';
+    $('gkDots').innerHTML=S.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
+    $('gkNx').textContent=i===S.length-1?'Xong!':'Tiếp';
+    const el=document.querySelector(s.sel);
+    if(getComputedStyle(el).position!=='fixed')el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    place();setTimeout(place,350);setTimeout(place,700);
+  }
+  function end(){$('gk').hidden=true;busy=false;if(key)set(key);const d=done;done=null;if(d)d()}
+  function run(steps,o={}){
+    S=steps.filter(s=>vis(document.querySelector(s.sel)));if(!S.length)return;
+    key=o.key||'';done=o.then||null;i=0;busy=true;$('gk').hidden=false;show();$('gkNx').focus({preventScroll:true});
+  }
+  $('gkNx').onclick=()=>{i++;if(i>=S.length)end();else show()};
+  $('gkSkip').onclick=end;
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&busy)end()});
+  addEventListener('resize',()=>{if(busy)place()});addEventListener('scroll',()=>{if(busy)place()},{passive:true});
+  return {run,once:(s,o={})=>{if(!busy&&!get(o.key))run(s,o)},busy:()=>busy};
+})();
+</script>
+<!-- ===== hết phần gấu chỉ đường ===== -->
+
 <script>
 {
 const DAYS=["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"];
@@ -121,7 +183,8 @@ const stkOf=s=>STK[(s||"").toUpperCase().split(/[&\s-]/)[0]]||"star";
 const ico=s=>`<img class="ico" src="assets/sticker/${stkOf(s)}.webp" alt="">`;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-const bear=(n,t)=>`<p class="empty"><img src="assets/mascot/bear-${n}.webp" alt="">${t}</p>`;
+const BN={search:'clipboard',thinking:'suitcase',stressed:'sad'};
+const bear=(n,t)=>`<p class="empty"><img src="assets/bear/${BN[n]||n}.webp" alt="">${t}</p>`;
 const parse=t=>new DOMParser().parseFromString(t,"text/html");
 const get=async f=>{const r=await fetch(f);if(!r.ok)throw new Error(f);return parse(await r.text())};
 const clean=s=>(s||"").replace(/ /g," ").replace(/\s+/g," ").trim();
@@ -185,6 +248,7 @@ function render(){
    ${hasCh&&hasSa?`<div class="ses">${["Sáng","Chiều"].map(s=>`<button type="button" data-ses="${s}" aria-pressed="${s===ses}">${s}</button>`).join("")}</div>`:`<div class="ses"><button type="button" aria-pressed="true">Buổi ${ses.toLowerCase()}</button></div>`}</div>
    <div class="days">${DAYS.map((d,k)=>`<button type="button" data-day="${k}" aria-pressed="${k===day}" class="${k===todayIdx?"today":""}">${d.replace("Thứ ","T")}<small>${k===todayIdx?"hôm nay":""}</small></button>`).join("")}</div>
    <div class="list">${list}</div><div class="week">${week}</div>`;
+  setTimeout(()=>GauGuide.once(STEP_B,{key:"tkb.guideB"}),500);
 }
 async function open(it){
   $("res").innerHTML=bear("thinking","Đang mở…");
@@ -208,8 +272,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(b.dataset.day){day=+b.dataset.day;render()}
   if(b.dataset.ses){ses=b.dataset.ses;render()}
   if(b.dataset.f){open(index.find(i=>i.f===b.dataset.f))}});
+const STEP_A=[
+  {sel:"#q",img:"point",t:"Hello! Gõ tên lớp hoặc tên thầy cô vô đây, ví dụ 10A7, rồi chọn trong danh sách hiện ra."},
+  {sel:"#quick",img:"point",t:"Mấy lớp hay xem nằm ở đây, bấm là mở liền. Lớp xem lần trước có ngôi sao vàng."},
+  {sel:"#helloBtn",img:"point",t:"Muốn xem lại hướng dẫn thì bấm chữ Hello! này nha."}];
+const STEP_B=[
+  {sel:".days",img:"point",t:"Chọn thứ để xem lịch từng ngày. Ô vàng là hôm nay."},
+  {sel:".ses",img:"point",t:"Đổi buổi sáng hay buổi chiều ở đây."},
+  {sel:".list",img:"point",t:"Mỗi ô là một tiết, tô màu theo môn. Bấm tên thầy cô để xem lịch dạy của thầy cô đó."},
+  {sel:".week",img:"point",t:"Màn hình to thì thấy nguyên tuần luôn. Ô vàng là hôm nay."}];
+$("helloBtn").addEventListener("click",()=>GauGuide.run(STEP_A,{key:"tkb.guideA",then:()=>{if(cur)GauGuide.run(STEP_B,{key:"tkb.guideB"})}}));
 window.addEventListener("hashchange",fromHash);
-loadIndex().then(()=>{quick();if(!fromHash()){let last="";try{last=localStorage.getItem("tkb.last")}catch(e){}const it=index.find(i=>i.f===last);it?open(it):render()}})
+loadIndex().then(()=>{quick();setTimeout(()=>GauGuide.once(STEP_A,{key:"tkb.guideA",then:()=>{if(cur)GauGuide.once(STEP_B,{key:"tkb.guideB"})}}),900);if(!fromHash()){let last="";try{last=localStorage.getItem("tkb.last")}catch(e){}const it=index.find(i=>i.f===last);it?open(it):render()}})
  .catch(()=>{$("res").innerHTML=bear("stressed","Không đọc được danh sách lớp. Trang này phải nằm chung thư mục với các file TKB xuất ra.")});
 }
 </script>
